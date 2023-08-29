@@ -1,16 +1,21 @@
 # Authentication & Authorization
-### FE:
-* localstorage save accessToken, refreshToken
-* Tạo base api service, các api service khác sẽ sử dụng lại để mỗi lần call api BE sẽ check access còn hạn, nếu hết hạn gọi api refreshToken
-* API refresh-token trả về status code 200 thì lưu accessToken và refreshToken mới vào localstorage, nếu trả về status code 403 thì href đến /login
+
 ***
 
-### BE:
-* Viết tiếp middleware authen
-* API refresh-token nhận vào refreshToken từ body
-1. Kiểm tra tồn tại trong table user_login, nếu không tồn tại hoặc đã sử dụng thì trả về status code 403, lưu record vào table user_login
-1. API trả về accessToken và refreshToken mới
+## Frontend (FE):
+Save accessToken and refreshToken in localstorage.
+Create a base API service that other API services will reuse. Each time an API call to the Backend (BE) is made, check if the access token is still valid. If it has expired, make a call to the refreshToken API.
+If the refreshToken API returns a status code 200, store the new accessToken and refreshToken in localstorage. If it returns a status code 403, redirect to the /login page.
+
 ***
 
-### DB:
-- Table user_login: bỏ cột accessToken, chỉ sử dụng cột refreshToken.
+## Backend (BE):
+Implement an authentication middleware.
+The refreshToken API accepts the refreshToken from the request body.
+Check if the refreshToken exists in the user_login table. If it doesn't exist or has already been used, return a status code 403 and log the record in the user_login table.
+The API should then return a new accessToken and refreshToken.
+
+***
+
+## Database (DB):
+Modify the user_login table by removing the accessToken column, and only use the refreshToken column.
