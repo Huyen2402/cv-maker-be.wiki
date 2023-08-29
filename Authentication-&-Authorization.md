@@ -1,7 +1,3 @@
-# Authentication & Authorization
-
-***
-
 ## Frontend (FE):
 Save accessToken and refreshToken in localstorage.
 Create a base API service that other API services will reuse. Each time an API call to the Backend (BE) is made, check if the access token is still valid. If it has expired, make a call to the refreshToken API.
