@@ -8,7 +8,7 @@ If the refreshToken API returns a status code 200, store the new accessToken and
 ## Backend (BE):
 Implement an authentication middleware.
 The refreshToken API accepts the refreshToken from the request body.
-Check if the refreshToken exists in the user_login table. If it doesn't exist or has already been used, return a status code 403 and log the record in the user_login table.
+Check if the refreshToken exists in the user_login table. If it doesn't exist, return a status code 403. If it has already been used, delete all record in the user_login table with condition user_login.userId = userId (from refreshToken).
 The API should then return a new accessToken and refreshToken.
 
 ***
